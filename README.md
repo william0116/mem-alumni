@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 交大电院MEM的同学们 · 前端原型 v0.1
 
-## Getting Started
+可点击的第一版。**数据是假的，存在浏览器 localStorage 里，没有接后端。**
+目的是先把流程和信息结构跑通，确认"长什么样、点起来顺不顺"，再去接 Supabase。
 
-First, run the development server:
+## 跑起来
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install     # 首次
+npm run dev     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+构建检查：`npm run build`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 演示动线（周日会上照着点）
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. 打开首页 → 看数据概览和隐私说明三块。
+2. 点「进入同学录」→ 会被拦下来，提示需要邀请码（这是故意的，第一版全部邀请制）。
+3. 输入任意 4 位以上邀请码 + 任意 4 位以上密码 → 进列表。
+4. 列表页：搜「园区」、点「2024级」、点标签「供应链」，三种筛选都试一下。
+5. 点任意同学 → 看公开名片、我他能提供什么、深度档案（同届可见）。
+6. 点「申请联系」→ 写一句话 → 发送。状态变成"等待对方同意"。
+7. **关键的一步**：回列表，点右上角「退出」→ 用邀请码再进来，在「演示身份」里选刚才那位同学。
+8. 进「我的」→ 收到申请 → 点「同意」。
+9. 再退出，换回何晓军 → 回到那位同学的详情页 → 联系方式出现了。
 
-## Learn More
+第 7 到 9 步是整个产品的核心机制，一定要演示，比讲十页 PPT 有用。
 
-To learn more about Next.js, take a look at the following resources:
+## 管理端能看什么
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 各届认领率进度条
+- 待认领名单（只有姓名和届别）
+- 导出公开字段 CSV（**不含任何联系方式**，这条是硬规则）
+- 重置演示数据
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 已经有的
 
-## Deploy on Vercel
+- 邀请码进入 + 演示身份切换
+- 同学录列表：搜索 + 届别 / 行业 / 能力标签筛选
+- 个人详情：公开名片、能力标签、同届限定档案
+- 点对点联系申请与审批，批准后才放出联系方式
+- 我的档案：全部字段可编辑，含"我能提供 / 我需要"标签选择
+- 一键下架 / 重新上架
+- 管理端：认领率、待认领、导出
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 还没做的（下一步按顺序）
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. 接 Supabase：把 `lib/mock-data.ts` 换成真实查询，登录换成真实账号
+2. 认领页 `/claim/[token]`：往届同学凭链接认领占位卡
+3. 照片上传（压缩到 300KB 以内再进对象存储）
+4. 站内通知（现在申请状态要手动去「我的」看）
+5. 微信分享卡片（需要公众号 JS-SDK 配置）
+
+## 目录
+
+```
+app/page.tsx              首页
+app/login/page.tsx        邀请码进入
+app/directory/page.tsx    同学录列表
+app/directory/[id]/       个人详情
+app/me/page.tsx           我的档案 + 申请处理
+app/admin/page.tsx        管理端
+components/               头像、卡片、顶栏
+lib/store.tsx             全局状态 + localStorage 持久化
+lib/mock-data.ts          假数据（接后端时删掉）
+lib/types.ts              类型定义
+```
+
+真要做后端时，先读根目录上一级的 `PRD.md` 和 `schema.sql`，字段和权限已经对齐了。
