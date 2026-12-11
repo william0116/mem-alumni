@@ -12,6 +12,24 @@ npm run dev     # http://localhost:3000
 
 构建检查：`npm run build`
 
+## 线上地址
+
+**https://william0116.github.io/mem-alumni/**
+
+托管在 GitHub Pages（仓库 `william0116/mem-alumni`，公开）。当前是静态导出，所有数据仍在访问者自己的浏览器里。
+
+更新线上版本：
+
+```bash
+npm run deploy     # 重新静态构建并推送到 gh-pages 分支，约 1 分钟后生效
+```
+
+说明几点：
+
+- 走静态导出是因为这台机器访问不了 Vercel 的 API（超时），GitHub Pages 不需要额外账号。
+- 静态导出意味着 `app/directory/[id]` 只能预生成 `lib/mock-data.ts` 里已有的成员页。新增成员要重新构建。接入 Supabase 后改回正常 SSR 即可。
+- `*.github.io` 在国内访问速度不稳定，发给同学正式使用前，建议换成备案域名或腾讯云 CloudBase。
+
 ## 演示动线（周日会上照着点）
 
 1. 打开首页 → 看数据概览和隐私说明三块。

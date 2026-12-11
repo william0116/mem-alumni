@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:static": "STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/mem-alumni next build",
+    "deploy": "npm run build:static && cd out && git init -q -b gh-pages && git add -A && git commit -q -m \"deploy\" && git push -f origin gh-pages"
   },
   "dependencies": {
     "next": "16.5.1",
